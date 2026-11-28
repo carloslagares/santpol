@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { PropertyCard } from "@/components/property/PropertyCard";
-import { HeroSearch } from "@/components/search/HeroSearch";
+import { ConciergeStarter } from "@/components/concierge/ConciergeStarter";
 import { Eyebrow, Reveal } from "@/components/ui/Reveal";
 import { img } from "@/lib/data/images";
 import { formatDate } from "@/lib/format";
@@ -55,17 +55,54 @@ export default function HomeView() {
           <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <p className="max-w-md text-[1.05rem] leading-relaxed text-ivory/85">{t.home.heroLede}</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/buy" className="btn btn-light">
-                {t.home.explore}
+              <Link href="/concierge" className="btn btn-light">
+                {locale === "es" ? "Iniciar mi encargo privado" : "Begin your private brief"}
               </Link>
-              <Link href="/destinations" className="btn btn-ghost-light">
-                {t.home.discoverDestinations}
+              <Link href="/buy" className="btn btn-ghost-light">
+                {t.home.explore}
               </Link>
             </div>
           </div>
           <div className="mt-12">
-            <HeroSearch />
+            <ConciergeStarter />
           </div>
+        </div>
+      </section>
+
+      {/* ── Concierge: how it works ─────────────────────── */}
+      <section className="section-sp border-b border-line" aria-labelledby="cc-title">
+        <div className="container-sp grid gap-16 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>{locale === "es" ? "Concierge privado" : "Private concierge"}</Eyebrow>
+            <h2 id="cc-title" className="display-lg mt-6">
+              {locale === "es" ? "Usted nos dice cómo quiere vivir. Nosotros hacemos el resto." : "Tell us how you want to live. We do everything else."}
+            </h2>
+            <Link href="/concierge" className="btn btn-primary mt-10">
+              {locale === "es" ? "Iniciar mi encargo" : "Begin your brief"}
+            </Link>
+          </Reveal>
+          <ol className="grid gap-px bg-line sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+            {(locale === "es"
+              ? [
+                  ["Su encargo", "Estilo de vida, presupuesto, familia, plazos. No hace falta elegir destino."],
+                  ["Una selección a medida", "Le recomendamos lo que encaja de nuestro inventario, incluido lo que no se publica."],
+                  ["Un viaje de descubrimiento", "Le recogemos en el aeropuerto con chófer, recorremos las zonas y visitamos las casas con su asesor."],
+                  ["Todo resuelto", "Negociación, abogados, financiación, residencia y entrega de llaves. Usted solo decide."],
+                ]
+              : [
+                  ["Your brief", "Lifestyle, budget, family, timing. No need to pick a destination."],
+                  ["A selection made for you", "We recommend what fits from our inventory — including what is never published."],
+                  ["A discovery journey", "Your chauffeur collects you at the airport; we tour the areas and view the houses with your advisor."],
+                  ["Everything handled", "Negotiation, lawyers, finance, residency and keys. You only decide."],
+                ]
+            ).map(([h, p], i) => (
+              <Reveal as="li" key={h} delay={i * 0.06} className="bg-ivory p-8 md:p-10">
+                <span className="font-display text-sm text-champagne">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 font-display text-[1.7rem] leading-tight">{h}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{p}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 

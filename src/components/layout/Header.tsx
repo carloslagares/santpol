@@ -32,6 +32,7 @@ export function Header() {
 
   const solid = scrolled || !immersive;
   const nav = [
+    { href: "/concierge", label: locale === "es" ? "Concierge" : "Concierge" },
     { href: "/buy", label: t.nav.buy },
     { href: "/rent", label: t.nav.rent },
     { href: "/destinations", label: t.nav.destinations },
@@ -95,7 +96,7 @@ export function Header() {
               )}
             </Link>
             <Link
-              href="/contact?topic=consultation"
+              href="/concierge"
               className={`hidden h-10 items-center border px-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-500 xl:inline-flex ${
                 solid ? "border-forest text-forest hover:bg-forest hover:text-ivory" : "border-ivory/60 hover:bg-ivory hover:text-forest"
               }`}
@@ -143,7 +144,7 @@ export function Header() {
                 <Toggle label={t.prefs.language} options={[["en", "ENGLISH"], ["es", "ESPAÑOL"]]} value={locale} onChange={(v) => setLocale(v as "en" | "es")} />
                 <Toggle label={t.prefs.currency} options={[["EUR", "EUR"], ["USD", "USD"]]} value={currency} onChange={(v) => setCurrency(v as "EUR" | "USD")} />
               </div>
-              <Link href="/contact?topic=consultation" className="btn btn-light w-full">
+              <Link href="/concierge" className="btn btn-light w-full">
                 {t.nav.consultation}
               </Link>
             </div>

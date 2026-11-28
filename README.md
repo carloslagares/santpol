@@ -51,9 +51,13 @@ public/listings/<slug>/    Listing photography (from the source Instagram posts)
 
 To connect a CMS, CRM or MLS feed later, reimplement the functions in `lib/repository.ts` — components consume only the `Property`/`Destination` types.
 
+## Private concierge
+
+`/concierge` replaces destination-first search with a brief: lifestyle (up to four), buy/rent and budget, optional destinations (or "recommend for me"), household, bedrooms and timing. `lib/concierge.ts` ranks the inventory against the brief, explains each recommendation, and builds a chauffeured discovery itinerary (arrival, orientation drive, private viewings, debrief). The homepage hero starts the brief directly. The brief is kept in the visitor's browser; the final request form is demo-only.
+
 ## Pages
 
-Home · Buy · Rent · Property detail · Destinations (index + Dominican Republic / Barcelona / Madrid) · Collections (index + 8 filtered collections) · Saved · Sell with SANTPOL · About · Private brokerage services · Journal (index + articles) · Contact / private consultation · Legal placeholders.
+Home · Private concierge · Buy · Rent · Property detail · Destinations (index + Dominican Republic / Barcelona / Madrid) · Collections (index + 8 filtered collections) · Saved · Sell with SANTPOL · About · Private brokerage services · Journal (index + articles) · Contact / private consultation · Legal placeholders.
 
 ## Demonstration notes
 
