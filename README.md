@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SANTPOL — Private Real Estate (proof of concept)
 
-## Getting Started
+A premium, bilingual (EN/ES) luxury real estate brokerage website for the Dominican Republic, Barcelona and Madrid.
 
-First, run the development server:
+## Run locally
+
+Requires Node.js 20+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd santpol
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Static build (output in `out/`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+The site is exported as static files and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The workflow sets `NEXT_PUBLIC_BASE_PATH=/<repo-name>` so assets resolve under the project URL. Language, currency, units and saved properties are stored in the visitor's browser (localStorage), so no server is needed.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · CSS-variable design tokens · Framer Motion · Lucide · Leaflet + OpenStreetMap (no API key).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+src/
+  styles/tokens.css        Design tokens (palette, type, spacing, motion). Swap brand directions here.
+  app/globals.css          Tailwind theme mapping + component classes (buttons, fields, chips…)
+  lib/
+    types.ts               Domain model (Property, Destination, Collection, Advisor, JournalArticle)
+    repository.ts          Data-access layer — the only thing pages talk to
+    filters.ts             Search / filter / sort logic (shared server + client)
+    data/
+      gades-stackhouse.ts  Test inventory transcribed from @gadestackhouse (18 listings)
+      properties.ts        Fictional demo listings (7) — rentals and Caribbean coverage
+      destinations.ts      Destinations + lifestyle collections
+      journal.ts           Journal articles
+      advisors.ts          Fictional advisors (placeholder phone numbers)
+      images.ts            Unsplash photography library (Unsplash License)
+    i18n/dictionaries.ts   EN / ES UI strings
+    format.ts              Price, currency conversion, area units
+  components/              layout, property, search, map, forms, editorial, ui
+public/listings/<slug>/    Listing photography (from the source Instagram posts)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To connect a CMS, CRM or MLS feed later, reimplement the functions in `lib/repository.ts` — components consume only the `Property`/`Destination` types.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pages
+
+Home · Buy · Rent · Property detail · Destinations (index + Dominican Republic / Barcelona / Madrid) · Collections (index + 8 filtered collections) · Saved · Sell with SANTPOL · About · Private brokerage services · Journal (index + articles) · Contact / private consultation · Legal placeholders.
+
+## Demonstration notes
+
+- **Inventory**: 18 listings come from the public Instagram account @gadestackhouse, used as test inventory with the account holder's permission; only facts stated in the posts are recorded (missing figures show "On request"), coordinates are neighbourhood-level, and each detail page credits and links the source post. 7 further listings are fictional and labelled as such.
+- **Forms** validate input but are not connected to a backend; they show an explicit "demonstration mode — not sent" notice.
+- **Currency** conversion uses a fixed demo rate (`USD_PER_EUR` in `lib/format.ts`).
+- **Maps** use OpenStreetMap tiles; switch to a commercial tile provider for production traffic.
+- Advisor names, phones and emails are placeholders.

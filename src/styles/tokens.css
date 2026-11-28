@@ -1,0 +1,64 @@
+/*
+ * SANTPOL design tokens
+ * ---------------------------------------------------------------
+ * Every colour, type family, spacing rhythm and motion value used by
+ * the interface is defined here. To test an alternative brand
+ * direction, duplicate the [data-theme="..."] block below, change the
+ * values, and set data-theme on <html> in src/app/layout.tsx.
+ */
+
+:root {
+  /* Brand palette */
+  --sp-forest: #192d27;
+  --sp-ivory: #f3f0e8;
+  --sp-ivory-deep: #ebe6da;
+  --sp-champagne: #a18d6c;
+  --sp-champagne-soft: #c4b394;
+  --sp-charcoal: #232323;
+  --sp-sand: #d8d0c2;
+  --sp-white: #fbfaf6;
+
+  /* Semantic roles */
+  --sp-bg: var(--sp-ivory);
+  --sp-bg-raised: var(--sp-white);
+  --sp-bg-sunken: var(--sp-ivory-deep);
+  --sp-bg-inverse: var(--sp-forest);
+  --sp-fg: var(--sp-charcoal);
+  --sp-fg-muted: #5d5a53;
+  --sp-fg-subtle: #8a857a;
+  --sp-fg-inverse: var(--sp-ivory);
+  --sp-accent: var(--sp-champagne);
+  --sp-brand: var(--sp-forest);
+  --sp-line: #d8d0c2;
+  --sp-line-strong: #b9ae9b;
+  --sp-line-inverse: rgba(243, 240, 232, 0.18);
+  --sp-focus: var(--sp-champagne);
+  --sp-danger: #8c3b2e;
+
+  /* Typography (fonts loaded in src/app/layout.tsx) */
+  --font-cormorant: "Cormorant Garamond";
+  --font-manrope: "Manrope";
+  --sp-font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --sp-font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --sp-tracking-wordmark: 0.42em;
+  --sp-tracking-eyebrow: 0.22em;
+
+  /* Layout & rhythm */
+  --sp-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --sp-section: clamp(5rem, 11vw, 10rem);
+  --sp-max: 1440px;
+  --sp-radius: 2px;
+  --sp-header-h: 84px;
+
+  /* Motion */
+  --sp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sp-duration: 600ms;
+}
+
+/* Example alternative direction — enable with <html data-theme="midnight"> */
+[data-theme="midnight"] {
+  --sp-forest: #14202b;
+  --sp-champagne: #9a8a6e;
+  --sp-ivory: #f2f0eb;
+  --sp-sand: #d3cfc6;
+}
