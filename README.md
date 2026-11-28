@@ -20,7 +20,13 @@ npm run build
 
 ## Deployment
 
-The site is exported as static files and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The workflow sets `NEXT_PUBLIC_BASE_PATH=/<repo-name>` so assets resolve under the project URL. Language, currency, units and saved properties are stored in the visitor's browser (localStorage), so no server is needed.
+The site is exported as static files and published to GitHub Pages from the `gh-pages` branch:
+
+```bash
+npm run deploy
+```
+
+`scripts/deploy.sh` builds with `NEXT_PUBLIC_BASE_PATH=/<repo-name>` so assets resolve under the project URL, then force-pushes `out/` to `gh-pages`. Language, currency, units and saved properties are stored in the visitor's browser (localStorage), so no server is needed.
 
 ## Stack
 
